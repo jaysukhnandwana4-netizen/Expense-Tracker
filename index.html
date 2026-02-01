@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Expense Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="create.css"> <style>
+        .auth-card {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 40px;
+            background: rgba(30, 30, 30, 0.8);
+            border: 1px solid var(--gold-text);
+            border-radius: 20px;
+            text-align: center;
+        }
+        .auth-tabs { display: flex; margin-bottom: 20px; gap: 10px; }
+        .tab-btn { flex: 1; padding: 10px; background: none; border: 1px solid #444; color: #888; cursor: pointer; border-radius: 8px; }
+        .tab-btn.active { border-color: var(--gold-text); color: var(--gold-text); }
+        .auth-input { width: 100%; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <div class="auth-card">
+        <h1 class="title" style="font-size: 1.8rem;">Secure Access</h1>
+        <div class="auth-tabs">
+            <button id="login-tab" class="tab-btn active">Login</button>
+            <button id="signup-tab" class="tab-btn">Sign Up</button>
+        </div>
+        <input type="email" id="email" class="input-field auth-input" placeholder="Email Address">
+        <input type="password" id="password" class="input-field auth-input" placeholder="Password">
+        <button id="auth-btn" class="btn-gold" style="width: 100%;">Continue</button>
+        <p id="auth-error" style="color: #ff5555; margin-top: 15px; font-size: 0.8rem;"></p>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCYZHZKARn_4gUMv5HD3XZWyMfrggC_IBc",
+            authDomain: "expensetracker-f2a40.firebaseapp.com",
+            projectId: "expensetracker-f2a40",
+            appId: "1:834487939696:web:8e8833045d89bf012f7ab5"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        let isLogin = true;
+
+        document.getElementById('signup-tab').onclick = () => {
+            isLogin = false;
+            document.getElementById('signup-tab').classList.add('active');
+            document.getElementById('login-tab').classList.remove('active');
+        };
+
+        document.getElementById('login-tab').onclick = () => {
+            isLogin = true;
+            document.getElementById('login-tab').classList.add('active');
+            document.getElementById('signup-tab').classList.remove('active');
+        };
+
+        document.getElementById('auth-btn').onclick = async () => {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('auth-error');
+
+            try {
+                if (isLogin) {
+                    await signInWithEmailAndPassword(auth, email, password);
+                } else {
+                    await createUserWithEmailAndPassword(auth, email, password);
+                }
+                window.location.href = "dashboard.html";
+            } catch (err) {
+                errorDiv.innerText = err.message;
+            }
+        };
+    </script>
+</body>
+</html>

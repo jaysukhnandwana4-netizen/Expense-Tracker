@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Analytics | Spending Trends</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="create.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            overflow-y: auto !important;
+            height: auto !important;
+            padding-bottom: 50px;
+            background-color: #121212;
+            color: #e8d5a7;
+        }
+
+        .charts-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            padding: 20px;
+            margin: 0 auto;
+        }
+
+        .chart-card {
+            background: rgba(30, 30, 30, 0.6);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(232, 213, 167, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(232, 213, 167, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .year-title {
+            font-family: 'Cinzel Decorative', cursive;
+            color: #e8d5a7;
+            font-size: 1.8rem;
+        }
+
+        .year-total {
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .chart-canvas-container {
+            position: relative;
+            height: 350px;
+            width: 100%;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav" style="margin: 20px auto; max-width: 1000px;">
+        <a href="dashboard.html" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Dashboard
+        </a>
+    </nav>
+
+    <h1 class="title">Spending Trends</h1>
+
+    <div class="charts-wrapper" id="charts-list">
+        <p style="text-align: center; color: #888;">Connecting to cloud...</p>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
+
+    <script>
+        // 2. Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCYZHZKARn_4gUMv5HD3XZWyMfrggC_IBc",
+            authDomain: "expensetracker-f2a40.firebaseapp.com",
+            projectId: "expensetracker-f2a40",
+            storageBucket: "expensetracker-f2a40.firebasestorage.app",
+            messagingSenderId: "834487939696",
+            appId: "1:834487939696:web:8e8833045d89bf012f7ab5"
+        };
+
+        // 3. Initialize
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+        const auth = firebase.auth();
+        const container = document.getElementById('charts-list');
+
+        const monthMap = {
+            "January": 1, "February": 2, "March": 3, "April": 4, "May": 5, "June": 6,
+            "July": 7, "August": 8, "September": 9, "October": 10, "November": 11, "December": 12
+        };
+
+        // 4. MAIN LOGIC
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                // Fetch ONLY this user's data
+                fetchUserAnalytics(user.uid);
+            } else {
+                container.innerHTML = "<p style='text-align:center; color:red;'>Please log in to view analytics.</p>";
+                // Optional: Redirect to login
+                // window.location.href = "login.html";
+            }
+        });
+
+        function fetchUserAnalytics(uid) {
+            const userSheetsRef = db.ref('users/' + uid + '/expenseSheets');
+
+            userSheetsRef.on('value', (snapshot) => {
+                const data = snapshot.val();
+                container.innerHTML = "";
+
+                if (!data) {
+                    container.innerHTML = "<p style='color:#fff; text-align:center;'>No data found. Create some sheets first!</p>";
+                    return;
+                }
+
+                const allSheets = Object.values(data);
+
+                // Group by Year
+                const groupedData = {};
+                allSheets.forEach(sheet => {
+                    const y = sheet.year || "Unknown";
+                    if (!groupedData[y]) groupedData[y] = [];
+                    groupedData[y].push(sheet);
+                });
+
+                // Sort Years Descending (2026 -> 2025)
+                const sortedYears = Object.keys(groupedData).sort().reverse();
+
+                sortedYears.forEach(year => {
+                    const yearSheets = groupedData[year];
+                    yearSheets.sort((a, b) => monthMap[a.month] - monthMap[b.month]);
+
+                    const labels = yearSheets.map(s => s.month);
+                    const dataPoints = yearSheets.map(s => parseFloat(s.total));
+                    let yearlySum = dataPoints.reduce((sum, val) => sum + val, 0);
+
+                    // Create Card
+                    const card = document.createElement('div');
+                    card.classList.add('chart-card');
+                    const canvasId = `chart-${year}`;
+
+                    card.innerHTML = `
+                        <div class="chart-header">
+                            <span class="year-title">${year}</span>
+                            <span class="year-total">Yearly Total: ₹${yearlySum.toLocaleString()}</span>
+                        </div>
+                        <div class="chart-canvas-container">
+                            <canvas id="${canvasId}"></canvas>
+                        </div>
+                    `;
+                    container.appendChild(card);
+
+                    // Draw Chart
+                    const ctx = document.getElementById(canvasId).getContext('2d');
+                    
+                    // Gold Gradient
+                    let gradient = ctx.createLinearGradient(0, 0, 0, 400);
+                    gradient.addColorStop(0, 'rgba(232, 213, 167, 0.4)');
+                    gradient.addColorStop(1, 'rgba(232, 213, 167, 0.0)');
+
+                    new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                label: `Expenses ${year}`,
+                                data: dataPoints,
+                                borderColor: '#e8d5a7',
+                                backgroundColor: gradient,
+                                borderWidth: 3,
+                                pointBackgroundColor: '#fff',
+                                pointBorderColor: '#e8d5a7',
+                                pointRadius: 6,
+                                pointHoverRadius: 9,
+                                fill: true,
+                                tension: 0.4
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    backgroundColor: '#1e1e1e',
+                                    titleColor: '#e8d5a7',
+                                    bodyColor: '#fff',
+                                    borderColor: '#e8d5a7',
+                                    borderWidth: 1,
+                                    padding: 12,
+                                    displayColors: false,
+                                    callbacks: {
+                                        label: function(context) {
+                                            return ' Total: ₹' + context.parsed.y.toLocaleString();
+                                        }
+                                    }
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    grid: { color: 'rgba(232, 213, 167, 0.1)' },
+                                    ticks: { color: '#888', font: { family: 'Montserrat' } }
+                                },
+                                x: {
+                                    grid: { display: false },
+                                    ticks: { color: '#e8d5a7', font: { family: 'Montserrat', weight: '500' } }
+                                }
+                            }
+                        }
+                    });
+                });
+            });
+        }
+    </script>
+</body>
+</html>

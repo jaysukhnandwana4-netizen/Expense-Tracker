@@ -1,0 +1,205 @@
+:root {
+    --gold-gradient: linear-gradient(135deg, #cfc09f 0%, #ffecb3 50%, #9a8c64 100%);
+    --gold-text: #e8d5a7;
+    --dark-bg: #121212;
+    --card-bg: #1e1e1e;
+    --input-bg: #2a2a2a;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--dark-bg);
+    background-image: radial-gradient(circle at center, #222222 0%, #000000 100%);
+    color: var(--gold-text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Back Link */
+.top-nav {
+    width: 100%;
+    max-width: 1000px;
+    margin-bottom: 20px;
+}
+.back-link {
+    text-decoration: none;
+    color: #999;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.back-link:hover { color: var(--gold-text); }
+
+.container {
+    width: 100%;
+    max-width: 1000px;
+    padding: 20px;
+}
+
+h1.title {
+    font-family: 'Cinzel Decorative', cursive;
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Search Bar */
+.search-bar {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(232, 213, 167, 0.2);
+    border-radius: 30px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 3rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.search-bar input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1rem;
+    width: 100%;
+    outline: none;
+    font-family: inherit;
+}
+
+.search-bar i { color: #888; }
+
+/* --- NEW: YEAR GROUP STYLING --- */
+.year-section {
+    margin-bottom: 50px; /* Space between different years */
+    animation: fadeIn 0.5s ease-out;
+}
+
+.year-header {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold-text);
+    border-bottom: 1px solid rgba(232, 213, 167, 0.2);
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* The Grid is now INSIDE the year section */
+.sheets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* Card Styling */
+.sheet-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(232, 213, 167, 0.1);
+    border-radius: 15px;
+    padding: 25px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sheet-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    border-color: rgba(232, 213, 167, 0.4);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.file-icon {
+    font-size: 2.5rem;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.year-badge {
+    background: rgba(232, 213, 167, 0.1);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    color: #ccc;
+    font-weight: 600;
+}
+
+.sheet-info h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.4rem;
+    color: #fff;
+}
+
+.sheet-info p {
+    margin: 0;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.sheet-total {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--gold-text);
+}
+
+.card-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 15px;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+}
+
+.btn-open {
+    background: var(--gold-gradient);
+    color: #121212;
+}
+.btn-open:hover { filter: brightness(1.1); }
+
+.btn-delete {
+    background: rgba(255, 0, 0, 0.1);
+    color: #ff5555;
+    max-width: 40px;
+}
+.btn-delete:hover { background: rgba(255, 0, 0, 0.2); }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

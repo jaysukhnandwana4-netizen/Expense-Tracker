@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<script type="module">
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+    const auth = getAuth();
+    onAuthStateChanged(auth, (user) => {
+        if (!user) {
+            window.location.href = "index.html";
+        }
+    });
+</script>
+
+    <header>
+        <h1>Expens Tracker</h1>
+        <p class="subtitle">Master your finances with precision.</p>
+    </header>
+
+    <div class="container">
+  <div class="option-card" id="analytics-btn"> <div class="icon-wrapper">
+        <i class="fa-solid fa-chart-line"></i>
+    </div>
+    <h2>Analytics</h2>
+    <p>Visualize your spending trends with monthly graphs.</p>
+</div>
+
+        <div class="option-card" id="create-btn">
+            <div class="icon-wrapper">
+                <i class="fa-solid fa-plus"></i>
+            </div>
+            <h2>Create Sheet</h2>
+            <p>Start a new monthly ledger. Track income, expenses, and set new budgets.</p>
+        </div>
+
+        <div class="option-card" id="saved-btn">
+            <div class="icon-wrapper">
+                <i class="fa-solid fa-folder-open"></i>
+            </div>
+            <h2>Saved Sheets</h2>
+            <p>Access your history. Analyze past spending patterns and export reports.</p>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

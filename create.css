@@ -1,0 +1,199 @@
+:root {
+    --gold-gradient: linear-gradient(135deg, #cfc09f 0%, #ffecb3 50%, #9a8c64 100%);
+    --gold-text: #e8d5a7;
+    --dark-bg: #121212;
+    --card-bg: #1e1e1e;
+    --input-bg: #2a2a2a;
+    --input-border: #e8d5a7;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--dark-bg);
+    background-image: radial-gradient(circle at center, #222222 0%, #000000 100%);
+    color: var(--gold-text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1000px;
+    background-image: url('data:image/svg+xml,%3Csvg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M10 90 L90 90 L90 80 L80 80 L80 60 L70 60 L70 40 L60 40 L60 50 L50 50 L50 30 L40 30 L40 70 L30 70 L30 80 L20 80 L20 50 L10 50 Z" fill="rgba(255,255,255,0.03)" /%3E%3C/svg%3E');
+    background-size: 200px 200px;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+h1.title {
+    font-family: 'Cinzel Decorative', cursive;
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Input Section */
+.input-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid rgba(232, 213, 167, 0.2);
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 150px;
+}
+
+.input-group label {
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.input-field {
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    padding: 12px 15px;
+    color: var(--gold-text);
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.icon-container { position: relative; flex: 1; }
+.input-field-with-icon { padding-right: 40px; appearance: none; width: 100%; }
+.icon-container i { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: var(--gold-text); pointer-events: none; }
+
+.year-display {
+    display: flex; align-items: center; justify-content: center;
+    background-color: var(--input-bg); border: 1px solid var(--input-border);
+    border-radius: 8px; padding: 12px 20px; font-weight: 600; height: 45px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.btn-gold {
+    background: var(--gold-gradient); color: #121212; font-weight: 700;
+    border: none; border-radius: 8px; padding: 12px 25px; cursor: pointer;
+    font-family: inherit; text-transform: uppercase; letter-spacing: 0.5px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3); transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(232, 213, 167, 0.4); }
+.btn-add { height: 45px; min-width: 160px; }
+
+/* List Section */
+.expense-list-section {
+    background-color: var(--card-bg); border-radius: 15px; overflow: hidden;
+    margin-bottom: 3rem; box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.list-header {
+    display: flex; background: var(--gold-gradient); padding: 15px 20px;
+    color: #121212; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+}
+
+.list-item {
+    display: flex; align-items: center; padding: 12px 20px;
+    border-bottom: 1px solid rgba(232, 213, 167, 0.1); animation: fadeIn 0.5s ease;
+}
+
+/* STRICT COLUMN ALIGNMENT */
+.col-name { flex: 2; }
+.col-amount { flex: 1; }
+.col-category { flex: 1; }
+.col-action { flex: 0.8; text-align: center; } /* Smaller column for actions */
+
+/* Action Button Styles */
+.actions-container {
+    display: flex; justify-content: center; gap: 15px;
+}
+
+.action-btn {
+    background: none; border: none; cursor: pointer; font-size: 1.1rem;
+    color: rgba(232, 213, 167, 0.6); transition: color 0.3s;
+}
+
+.edit-btn:hover { color: #fff; } /* White on hover */
+.delete-btn:hover { color: #ff5555; } /* Red on hover */
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.list-item:last-child { border-bottom: none; }
+
+.total-section {
+    padding: 20px; text-align: right; font-size: 1.2rem; font-weight: 600;
+    border-top: 1px solid rgba(232, 213, 167, 0.2); background: rgba(255,255,255,0.02);
+}
+
+.save-btn-container { display: flex; justify-content: center; }
+.btn-save { padding: 15px 60px; font-size: 1.1rem; border-radius: 30px; }
+
+/* --- NAVIGATION STYLES --- */
+.top-nav {
+    width: 100%;
+    max-width: 1000px; /* Matches your main container width */
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: flex-start; /* Aligns to the left */
+}
+
+.back-link {
+    text-decoration: none;
+    color: rgba(232, 213, 167, 0.5); /* Dimmed Gold */
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.back-link:hover {
+    color: var(--gold-text); /* Bright Gold */
+    transform: translateX(-5px); /* Slight animation to left */
+} 
+
+/* --- UPDATED DATE COLUMN STYLES --- */
+
+/* 1. General Column Layout */
+.col-date {
+    flex: 1; 
+    font-size: 0.9rem;
+    /* Removed the 'color: black' property */
+}
+
+/* 2. Specific color for Date INSIDE the List (Gold) */
+.list-item .col-date {
+    color: var(--gold-text);
+}
+
+/* 3. Specific color for Date Input field */
+input[type="date"] {
+    color: var(--gold-text);
+    color-scheme: dark; /* Ensures the calendar icon is visible */
+}
+
+/* Update the Name column to be slightly smaller to fit the Date */
+.col-name { flex: 1.5; }

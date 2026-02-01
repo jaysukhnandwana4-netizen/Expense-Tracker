@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved Sheets | Expense Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="saved.css">
+</head>
+<body>
+
+    <nav class="top-nav">
+        <a href="drashboard.html" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Dashboard
+        </a>
+    </nav>
+
+    <div class="container">
+        <h1 class="title">Saved Sheets</h1>
+        
+        <div class="search-bar">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" id="search-input" placeholder="Search by month or year...">
+        </div>
+
+        <div id="sheets-container">
+            <p style="text-align:center; color:#666;">Loading data from cloud...</p>
+        </div>
+
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCYZHZKARn_4gUMv5HD3XZWyMfrggC_IBc",
+            authDomain: "expensetracker-f2a40.firebaseapp.com",
+            projectId: "expensetracker-f2a40",
+            storageBucket: "expensetracker-f2a40.firebasestorage.app",
+            messagingSenderId: "834487939696",
+            appId: "1:834487939696:web:8e8833045d89bf012f7ab5"
+        };
+
+        // Initialize
+        firebase.initializeApp(firebaseConfig);
+        window.db = firebase.database();
+        window.auth = firebase.auth();
+    </script>
+
+    <script src="saved.js"></script>
+</body>
+</html>
